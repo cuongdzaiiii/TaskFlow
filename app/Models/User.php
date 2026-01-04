@@ -18,10 +18,21 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'employee_code',
         'name',
+        'gender',
+        'date_of_birth',
+        'phone',
         'email',
         'password',
+        'address',
+        'department_id',
+        'role_id',
+        'degree',
+        'avatar_url',
+        'status',
     ];
+
 
     /**
      * The attributes that should be hidden for serialization.
@@ -32,6 +43,15 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+    public function department()
+    {
+        return $this->belongsTo(Departments::class);
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Roles::class);
+    }
 
     /**
      * The attributes that should be cast.
